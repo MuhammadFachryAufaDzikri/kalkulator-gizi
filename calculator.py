@@ -11,7 +11,11 @@ GENDER = ("laki-laki", "perempuan")
 
 
 def hitung_bmi(berat_kg, tinggi_cm):
-    return 0.0
+    """BMI = berat (kg) / tinggi (m) kuadrat."""
+    if berat_kg <= 0 or tinggi_cm <= 0:
+        raise ValueError("Berat dan tinggi harus lebih dari 0")
+    tinggi_m = tinggi_cm / 100
+    return round(berat_kg / (tinggi_m ** 2), 1)
 
 
 def kategori_bmi(bmi):
