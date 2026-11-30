@@ -53,4 +53,9 @@ def hitung_kalori_harian(bmr, aktivitas):
 
 
 def hitung_target_makro(kalori):
-    return {"protein": 0.0, "karbo": 0.0, "lemak": 0.0}
+    """Target gram protein (15%), karbo (60%), lemak (25%)."""
+    return {
+        "protein": round(kalori * 0.15 / 4, 1),
+        "karbo": round(kalori * 0.60 / 4, 1),
+        "lemak": round(kalori * 0.25 / 9, 1),
+    }
