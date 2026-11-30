@@ -46,7 +46,10 @@ def hitung_bmr(berat_kg, tinggi_cm, usia, gender):
 
 
 def hitung_kalori_harian(bmr, aktivitas):
-    return 0.0
+    """Total kebutuhan kalori harian (TDEE) = BMR x faktor aktivitas."""
+    if aktivitas not in AKTIVITAS:
+        raise ValueError(f"Aktivitas harus salah satu dari {list(AKTIVITAS)}")
+    return round(bmr * AKTIVITAS[aktivitas], 1)
 
 
 def hitung_target_makro(kalori):
