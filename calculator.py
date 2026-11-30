@@ -19,7 +19,15 @@ def hitung_bmi(berat_kg, tinggi_cm):
 
 
 def kategori_bmi(bmi):
-    return ""
+    """Kategori BMI menurut standar WHO."""
+    if bmi < 18.5:
+        return "Kurus"
+    elif bmi < 25:
+        return "Normal"
+    elif bmi < 30:
+        return "Gemuk"
+    else:
+        return "Obesitas"
 
 
 def hitung_bmr(berat_kg, tinggi_cm, usia, gender):
