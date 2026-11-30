@@ -31,7 +31,18 @@ def kategori_bmi(bmi):
 
 
 def hitung_bmr(berat_kg, tinggi_cm, usia, gender):
-    return 0.0
+    """BMR = kalori yang dibakar tubuh saat istirahat."""
+    if berat_kg <= 0 or tinggi_cm <= 0 or usia <= 0:
+        raise ValueError("Berat, tinggi, dan usia harus lebih dari 0")
+    if gender not in GENDER:
+        raise ValueError("Gender harus 'laki-laki' atau 'perempuan'")
+
+    bmr = 10 * berat_kg + 6.25 * tinggi_cm - 5 * usia
+    if gender == "laki-laki":
+        bmr += 5
+    else:
+        bmr -= 161
+    return round(bmr, 1)
 
 
 def hitung_kalori_harian(bmr, aktivitas):
