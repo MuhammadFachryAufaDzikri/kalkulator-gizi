@@ -1,0 +1,41 @@
+nama,kategori,harga,kalori,protein,karbo,lemak,porsi
+Nasi putih,karbohidrat,3000,195,4.0,43.0,0.4,1 centong (150 g)
+Nasi merah,karbohidrat,5000,190,4.2,40.0,1.5,1 centong (150 g)
+Mie instan rebus,karbohidrat,6000,380,8.0,54.0,14.0,1 bungkus (85 g)
+Kentang rebus,karbohidrat,3000,130,3.0,30.0,0.2,1 buah sedang (150 g)
+Ubi rebus,karbohidrat,3000,130,2.0,31.0,0.2,1 buah sedang (150 g)
+Roti tawar,karbohidrat,3000,150,5.0,28.0,2.0,2 lembar (50 g)
+Lontong,karbohidrat,3000,140,3.0,31.0,0.3,1 porsi (150 g)
+Bubur nasi polos,karbohidrat,4000,130,3.0,28.0,0.5,1 mangkuk (250 g)
+Jagung rebus,karbohidrat,3000,130,4.0,29.0,1.5,1 tongkol
+Telur rebus,protein,2500,75,6.3,0.6,5.0,1 butir (60 g)
+Telur dadar,protein,3000,120,7.0,1.0,9.0,1 butir
+Telur ceplok,protein,3000,110,6.5,0.5,9.0,1 butir
+Tempe goreng,protein,2000,150,9.0,7.0,9.0,2 potong (50 g)
+Orek tempe,protein,3000,130,7.0,12.0,6.0,1 porsi (50 g)
+Tahu goreng,protein,2000,120,7.0,3.0,9.0,2 potong (60 g)
+Tahu bacem,protein,2500,110,7.0,8.0,5.0,2 potong (60 g)
+Ayam goreng,protein,10000,250,22.0,5.0,16.0,1 potong paha (100 g)
+Lele goreng,protein,8000,220,18.0,2.0,15.0,1 ekor kecil (100 g)
+Ikan tongkol balado,protein,6000,150,20.0,3.0,6.0,1 potong (80 g)
+Ikan asin,protein,3000,80,15.0,0.0,2.0,1 potong (30 g)
+Sayur bayam bening,sayur,3000,40,2.5,6.0,0.5,1 mangkuk (100 g)
+Tumis kangkung,sayur,4000,70,3.0,6.0,4.0,1 porsi (100 g)
+Capcay,sayur,6000,100,4.0,10.0,5.0,1 porsi (120 g)
+Sayur sop,sayur,4000,60,3.0,8.0,2.0,1 mangkuk (150 g)
+Pecel sayur,sayur,6000,180,7.0,14.0,11.0,1 porsi (150 g)
+Lalapan,sayur,2000,25,1.0,5.0,0.2,1 porsi (80 g)
+Sayur asem,sayur,4000,55,2.0,11.0,0.8,1 mangkuk (150 g)
+Tumis buncis,sayur,4000,70,2.5,8.0,3.5,1 porsi (100 g)
+Pisang,buah,2500,90,1.0,23.0,0.3,1 buah
+Jeruk,buah,3000,60,1.0,15.0,0.2,1 buah
+Pepaya,buah,3000,60,0.9,15.0,0.2,1 potong (150 g)
+Semangka,buah,3000,60,1.2,15.0,0.3,1 potong (200 g)
+Apel,buah,5000,80,0.4,21.0,0.3,1 buah
+Melon,buah,3000,50,1.2,12.0,0.3,1 potong (150 g)
+Susu UHT,lainnya,5000,130,6.5,10.0,7.0,1 kotak (200 ml)
+Susu kedelai,lainnya,3000,90,7.0,4.0,4.0,1 gelas (200 ml)
+Kacang tanah goreng,lainnya,2000,170,7.0,5.0,14.0,1 bungkus kecil (30 g)
+Nasi goreng telur,lainnya,9000,400,11.0,55.0,15.0,1 porsi (200 g)
+Bubur kacang hijau,lainnya,5000,250,8.0,40.0,6.0,1 mangkuk (200 g)
+Biskuit gandum,lainnya,2000,120,2.0,18.0,5.0,3 keping (25 g)
