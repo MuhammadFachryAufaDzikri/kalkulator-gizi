@@ -111,7 +111,7 @@ with st.form("form_input"):
         tinggi = st.number_input("Tinggi badan (cm)", value=170.0, step=0.5)
         usia = st.number_input("Usia (tahun)", value=20, step=1)
     with kol2:
-        gender = st.selectbox("Jenis kelamin", ["Laki-laki", "Perempuan"])
+        gender = st.selectbox("Jenis kelamin", ["laki-laki", "perempuan"])
         aktivitas = st.selectbox("Tingkat aktivitas", PILIHAN_AKTIVITAS)
         budget = st.number_input("Budget makan per hari (Rp)", value=30000, step=1000)
 
