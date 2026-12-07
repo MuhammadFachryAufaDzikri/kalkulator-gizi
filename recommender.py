@@ -13,9 +13,13 @@ Cara kerja singkat (algoritma GREEDY):
    sebanyak yang bisa dan beri pesan "Budget tidak cukup".
 """
 
+import random
+
 import pandas as pd
 
 # ---------- Pengaturan (bisa diubah dengan mudah) ----------
+# Berapa kandidat teratas yang boleh dipilih secara acak (supaya menu bervariasi)
+JUMLAH_KANDIDAT = 3
 WAKTU_MAKAN = ["pagi", "siang", "malam"]
 # Pembagian target kalori harian ke tiap waktu makan
 PEMBAGIAN_KALORI = {"pagi": 0.30, "siang": 0.40, "malam": 0.30}
@@ -128,14 +132,25 @@ def hitung_total_menu(menu):
     }
 
 
-def pilih_menu_dasar(slot, peringkat, termurah, budget):
+def pilih_menu_dasar(slot, peringkat, termurah, budget, target_kalori):
     """Langkah greedy 1: isi 9 slot (3 waktu x 3 kategori) dengan pilihan paling efisien.
 
     Sebelum memilih, kita hitung dulu uang minimal yang harus disisakan untuk
     slot yang belum terisi, supaya budget tidak habis di tengah jalan.
+    Kalori juga dijaga: menu dasar tidak boleh sudah melewati batas target.
     """
     menu = []
     total_harga = 0
+    total_kalori = 0
+    batas_kalori = target_kalori * BATAS_LEBIH
+
+    # Kalori terkecil tiap kategori (untuk menghitung kalori minimal slot yang tersisa)
+    kalori_minimal = {}
+    for kategori in KATEGORI_WAJIB:
+        kalori_minimal[kategori] = peringkat[kategori][0]["kalori"]
+        for item in peringkat[kategori]:
+            if item["kalori"] < kalori_minimal[kategori]:
+                kalori_minimal[kategori] = item["kalori"]
     dipakai = {}  # nama makanan yang sudah dipakai per kategori (supaya bervariasi)
     for kategori in KATEGORI_WAJIB:
         dipakai[kategori] = []
@@ -150,12 +165,30 @@ def pilih_menu_dasar(slot, peringkat, termurah, budget):
             sisa_minimal += termurah[slot[j][1]]["harga"]
         batas = budget - total_harga - sisa_minimal
 
-        # Prioritas 1: makanan paling efisien yang belum dipakai dan masih muat
-        pilihan = None
+        # Kalori minimal untuk slot-slot sesudah ini
+        sisa_kalori_minimal = 0
+        for j in range(i + 1, len(slot)):
+            sisa_kalori_minimal += kalori_minimal[slot[j][1]]
+
+        # Prioritas 1: kumpulkan makanan yang belum dipakai, masih muat budget, dan
+        # tidak membuat kalori melewati batas (urut paling efisien),
+        # lalu pilih ACAK dari JUMLAH_KANDIDAT teratas supaya menu tidak selalu sama
+        kandidat = []
         for item in peringkat[kategori]:
-            if item["nama"] not in dipakai[kategori] and item["harga"] <= batas:
-                pilihan = item
-                break
+            if item["nama"] in dipakai[kategori] or item["harga"] > batas:
+                continue
+            if total_kalori + item["kalori"] + sisa_kalori_minimal > batas_kalori:
+                continue
+            kandidat.append(item)
+        pilihan = None
+        if len(kandidat) > 0:
+            pilihan = random.choice(kandidat[:JUMLAH_KANDIDAT])
+        # Prioritas 1b: kalau semua terlalu berkalori, abaikan batas kalori (budget tetap dijaga)
+        if pilihan is None:
+            for item in peringkat[kategori]:
+                if item["nama"] not in dipakai[kategori] and item["harga"] <= batas:
+                    pilihan = item
+                    break
         # Prioritas 2: kalau semua sudah dipakai, boleh mengulang
         if pilihan is None:
             for item in peringkat[kategori]:
@@ -166,6 +199,7 @@ def pilih_menu_dasar(slot, peringkat, termurah, budget):
         menu.append(buat_item_menu(pilihan, waktu))
         dipakai[kategori].append(pilihan["nama"])
         total_harga += pilihan["harga"]
+        total_kalori += pilihan["kalori"]
     return menu
 
 
@@ -211,6 +245,7 @@ def tambah_item_kalori(menu, semua, target_kalori, budget):
             # Putaran kedua: boleh mengulang makanan di waktu makan lain.
             terbaik = None
             for boleh_ulang in [False, True]:
+                kandidat = []
                 for item in semua:
                     if item["kategori"] == "sayur":
                         continue  # sayur sudah ada di menu dasar
@@ -222,9 +257,11 @@ def tambah_item_kalori(menu, semua, target_kalori, budget):
                         continue
                     if total_kalori + item["kalori"] > batas_kalori:
                         continue
-                    if terbaik is None or item["kalori"] / item["harga"] > terbaik["kalori"] / terbaik["harga"]:
-                        terbaik = item
-                if terbaik is not None:
+                    kandidat.append(item)
+                if len(kandidat) > 0:
+                    # Urutkan dari kalori per rupiah terbaik, lalu pilih acak dari yang teratas
+                    kandidat.sort(key=lambda x: x["kalori"] / x["harga"], reverse=True)
+                    terbaik = random.choice(kandidat[:JUMLAH_KANDIDAT])
                     break
 
             if terbaik is not None:
@@ -292,7 +329,7 @@ def rekomendasi_menu(target_kalori, budget, data):
         if len(menu) == 0:
             pesan += " Belum ada makanan yang bisa dibeli."
     else:
-        menu = pilih_menu_dasar(slot, peringkat, termurah, budget)
+        menu = pilih_menu_dasar(slot, peringkat, termurah, budget, target_kalori)
         menu = tambah_item_kalori(menu, semua, target_kalori, budget)
         total = hitung_total_menu(menu)
         persen = total["kalori"] / target_kalori * 100
