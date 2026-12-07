@@ -1,6 +1,7 @@
 """Tes untuk recommender.py (Anggota B). Jalankan dari folder utama: pytest"""
 
 import os
+import random
 import sys
 
 import pytest
@@ -17,6 +18,7 @@ PATH_CSV = os.path.join(FOLDER_UTAMA, "data", "makanan.csv")
 @pytest.fixture
 def data():
     """Data makanan asli dari CSV, dipakai ulang di banyak tes."""
+    random.seed(42)  # kunci angka acak supaya hasil tes selalu sama
     return recommender.muat_data(PATH_CSV)
 
 
@@ -120,3 +122,24 @@ def test_input_tidak_valid(data):
         recommender.rekomendasi_menu(0, 30000, data)
     with pytest.raises(ValueError):
         recommender.rekomendasi_menu(2000, -1, data)
+
+
+def test_menu_berbeda_untuk_seed_berbeda(data):
+    # Karena ada unsur acak, menu tidak boleh selalu sama persis
+    kumpulan_menu = set()
+    for seed in range(20):
+        random.seed(seed)
+        hasil = recommender.rekomendasi_menu(2000, 45000, data)
+        nama_menu = []
+        for item in hasil["menu"]:
+            nama_menu.append(item["nama"])
+        kumpulan_menu.add(tuple(nama_menu))
+    assert len(kumpulan_menu) > 1
+
+
+def test_kalori_tidak_melewati_batas_untuk_target_kecil(data):
+    # Target kecil (1500) tidak boleh dilewati lebih dari 5%
+    for seed in range(20):
+        random.seed(seed)
+        hasil = recommender.rekomendasi_menu(1500, 50000, data)
+        assert hasil["total_kalori"] <= 1500 * 1.05
