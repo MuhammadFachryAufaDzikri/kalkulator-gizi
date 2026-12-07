@@ -1,10 +1,10 @@
 """Modul perhitungan BMI, BMR, dan kebutuhan kalori."""
 
 AKTIVITAS = {
-    "sedikit": 1.2,     # jarang olahraga
-    "ringan": 1.375,    # olahraga 1-3x/minggu
-    "sedang": 1.55,     # olahraga 3-5x/minggu
-    "berat": 1.725,     # olahraga 6-7x/minggu
+    "Sangat jarang olahraga": 1.2,     # jarang olahraga
+    "Olahraga ringan (1-3x/minggu)": 1.375,    # olahraga 1-3x/minggu
+    "Olahraga sedang (3-5x/minggu)": 1.55,     # olahraga 3-5x/minggu
+    "Olahraga berat (6-7x/minggu)": 1.725,     # olahraga 6-7x/minggu
 }
 
 GENDER = ("laki-laki", "perempuan")
