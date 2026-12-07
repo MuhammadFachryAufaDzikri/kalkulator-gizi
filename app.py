@@ -2,7 +2,7 @@
 import pandas as pd
 import streamlit as st
 
-USE_DUMMY = True
+USE_DUMMY = False
 
 if USE_DUMMY:
     #fungsi palsu, namanya sama persis dengan kesepakatan
